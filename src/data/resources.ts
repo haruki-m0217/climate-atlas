@@ -1,0 +1,502 @@
+export type ResourceCategory =
+  | 'oil'
+  | 'iron'
+  | 'coal'
+  | 'copper'
+  | 'bauxite'
+  | 'raremetal'
+  | 'precious';
+
+export interface ResourceDeposit {
+  id: string;
+  name: string;
+  country: string;
+  category: ResourceCategory;
+  mineral: string;
+  lat: number;
+  lng: number;
+  geologyLink: string;
+  usesAndExamTip: string;
+}
+
+export const RESOURCE_CATEGORY_ORDER: ResourceCategory[] = [
+  'oil',
+  'iron',
+  'coal',
+  'copper',
+  'bauxite',
+  'raremetal',
+  'precious',
+];
+
+export const RESOURCE_META: Record<
+  ResourceCategory,
+  {
+    label: string;
+    shortLabel: string;
+    color: string;
+    svgInner: string;
+  }
+> = {
+  oil: {
+    label: '石油・天然ガス',
+    shortLabel: '石油・ガス',
+    color: '#1E293B',
+    svgInner:
+      '<path d="M8 2.2C8 2.2 12.2 7.1 12.2 10C12.2 12.3 10.3 14.1 8 14.1C5.7 14.1 3.8 12.3 3.8 10C3.8 7.1 8 2.2 8 2.2Z" stroke="#FFFFFF" stroke-width="1.5" fill="rgba(255,255,255,0.22)" stroke-linejoin="round"/><path d="M6.2 10.2C6.2 11.2 7 12 8 12" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round"/>',
+  },
+  iron: {
+    label: '鉄鉱石',
+    shortLabel: '鉄鉱石',
+    color: '#991B1B',
+    svgInner:
+      '<polygon points="8,2 13,5.2 12,12 8,14 3.5,11.5 3,5.5" stroke="#FFFFFF" stroke-width="1.4" fill="rgba(255,255,255,0.2)" stroke-linejoin="round"/><path d="M8 2V14M3 5.5L8 7.6L13 5.2" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round"/>',
+  },
+  coal: {
+    label: '石炭',
+    shortLabel: '石炭',
+    color: '#44403C',
+    svgInner:
+      '<polygon points="3.5,6.5 8,3.2 12.8,6.2 12,11.8 7.2,13.5 3.2,10.5" stroke="#FFFFFF" stroke-width="1.4" fill="rgba(255,255,255,0.2)" stroke-linejoin="round"/><path d="M4.5 9.2L8.2 7L11.5 9" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round"/>',
+  },
+  copper: {
+    label: '銅',
+    shortLabel: '銅',
+    color: '#C2410C',
+    svgInner:
+      '<polygon points="4.5,4.2 11.5,4.2 13.5,11.8 2.5,11.8" stroke="#FFFFFF" stroke-width="1.4" fill="rgba(255,255,255,0.22)" stroke-linejoin="round"/><path d="M5.5 7H10.5" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round"/>',
+  },
+  bauxite: {
+    label: 'ボーキサイト',
+    shortLabel: 'ボーキサイト',
+    color: '#9D174D',
+    svgInner:
+      '<circle cx="5.8" cy="10" r="2.7" stroke="#FFFFFF" stroke-width="1.3" fill="rgba(255,255,255,0.22)"/><circle cx="10.4" cy="9.6" r="2.4" stroke="#FFFFFF" stroke-width="1.3" fill="rgba(255,255,255,0.22)"/><circle cx="8" cy="5.5" r="2.5" stroke="#FFFFFF" stroke-width="1.3" fill="rgba(255,255,255,0.22)"/>',
+  },
+  raremetal: {
+    label: 'レアメタル・レアアース',
+    shortLabel: 'レアメタル',
+    color: '#0F766E',
+    svgInner:
+      '<polygon points="8,1.8 12.8,5 12.8,11 8,14.2 3.2,11 3.2,5" stroke="#FFFFFF" stroke-width="1.4" fill="rgba(255,255,255,0.2)" stroke-linejoin="round"/><path d="M8.7 4.5L6.2 8.2H8.4L7.3 11.5L9.9 7.7H7.7L8.7 4.5Z" fill="#FFFFFF"/>',
+  },
+  precious: {
+    label: '金・ダイヤモンド',
+    shortLabel: '金・ダイヤ',
+    color: '#B45309',
+    svgInner:
+      '<polygon points="4.8,3.2 11.2,3.2 13.8,6.6 8,13.5 2.2,6.6" stroke="#FFFFFF" stroke-width="1.4" fill="rgba(255,255,255,0.22)" stroke-linejoin="round"/><path d="M2.2 6.6H13.8M6.2 3.2L8 13.5L9.8 3.2" stroke="#FFFFFF" stroke-width="1.1" stroke-linejoin="round"/>',
+  },
+};
+
+export const RESOURCE_DEPOSITS: ResourceDeposit[] = [
+  // 1. 石油・天然ガス (7)
+  {
+    id: 'ghawar-persian-gulf',
+    name: 'ガワール油田・ペルシャ湾岸',
+    country: 'サウジアラビア・UAE 等',
+    category: 'oil',
+    mineral: '石油・天然ガス',
+    lat: 25.4,
+    lng: 49.6,
+    geologyLink: 'アラビア卓状地〜ザグロス山脈前縁の背斜構造',
+    usesAndExamTip: '世界最大の石油埋蔵・輸出地域。ホルムズ海峡を通って日本を含むアジアへタンカー輸送されます。',
+  },
+  {
+    id: 'north-sea-oil',
+    name: '北海油田・ガス田',
+    country: 'ノルウェー・イギリス',
+    category: 'oil',
+    mineral: '石油・天然ガス',
+    lat: 58.2,
+    lng: 2.5,
+    geologyLink: '大陸棚の堆積盆地（北海地溝）',
+    usesAndExamTip: '海底パイプラインで英国・欧州大陸へ輸送。ノルウェーは水力発電100%に近く、産出した石油の大部分を輸出します。',
+  },
+  {
+    id: 'west-siberia-oil',
+    name: '西シベリア油田・ガス田',
+    country: 'ロシア',
+    category: 'oil',
+    mineral: '石油・天然ガス（チュメニ・ヤンブルグ）',
+    lat: 61.5,
+    lng: 73.4,
+    geologyLink: '西シベリア低地（堆積盆地）',
+    usesAndExamTip: '凍土の下からパイプライン（ドルジバ・シベリアの力等）で欧州や東アジアへ送られます。',
+  },
+  {
+    id: 'gulf-of-mexico-permian',
+    name: 'メキシコ湾岸・パーミアン盆地',
+    country: 'アメリカ',
+    category: 'oil',
+    mineral: '石油・シェールガス・シェールオイル',
+    lat: 29.5,
+    lng: -94.8,
+    geologyLink: 'メキシコ湾岸堆積盆地・内陸堆積層',
+    usesAndExamTip: '水圧破砕法によるシェール革命で米国は世界最大の原油・天然ガス産出国となりました。ヒューストンが石油化学の中心です。',
+  },
+  {
+    id: 'orinoco-maracaibo',
+    name: 'マラカイボ湖・オリノコ川流域',
+    country: 'ベネズエラ',
+    category: 'oil',
+    mineral: '石油・超重質油',
+    lat: 9.8,
+    lng: -71.3,
+    geologyLink: 'アンデス山脈北東縁の堆積盆地（新期造山帯縁辺）',
+    usesAndExamTip: '確認埋蔵量は世界最大級（OPEC加盟）。南米の産油国として頻出です。',
+  },
+  {
+    id: 'niger-delta',
+    name: 'ニジェール川デルタ油田',
+    country: 'ナイジェリア',
+    category: 'oil',
+    mineral: '石油・天然ガス',
+    lat: 4.8,
+    lng: 6.4,
+    geologyLink: 'ギニア湾の三角州堆積盆地',
+    usesAndExamTip: 'アフリカ最大級の産油国（OPEC加盟）。硫黄分が少ない軽質油が特徴ですが、外資依存・環境問題も課題です。',
+  },
+  {
+    id: 'nw-shelf-australia',
+    name: '北西大陸棚ガス田',
+    country: 'オーストラリア',
+    category: 'oil',
+    mineral: '天然ガス（LNG）',
+    lat: -19.6,
+    lng: 116.5,
+    geologyLink: 'オーストラリア北西岸の大陸棚',
+    usesAndExamTip: '液化天然ガス（LNG）として輸出され、日本にとって最大のLNG輸入先となっています。',
+  },
+
+  // 2. 鉄鉱石 (6)
+  {
+    id: 'pilbara-iron',
+    name: 'ピルバラ鉄山（マウントホエールバック等）',
+    country: 'オーストラリア',
+    category: 'iron',
+    mineral: '鉄鉱石',
+    lat: -23.3,
+    lng: 119.7,
+    geologyLink: 'オーストラリア楯状地（安定陸塊・縞状鉄鉱層）',
+    usesAndExamTip: 'オーストラリアは鉄鉱石生産・輸出世界1位。露天掘りで採掘し、専用鉄道でポートヘッドランド等へ運び日本・中国へ輸出します。',
+  },
+  {
+    id: 'carajas-iron',
+    name: 'カラジャス鉄山',
+    country: 'ブラジル',
+    category: 'iron',
+    mineral: '鉄鉱石（高品位）',
+    lat: -6.06,
+    lng: -50.17,
+    geologyLink: 'ブラジル楯状地（安定陸塊）',
+    usesAndExamTip: '鉄分65%以上の超高品位鉄鉱石を産出。イタビラとともにブラジルを世界有数の鉄鉱石輸出国にしています。',
+  },
+  {
+    id: 'mesabi-iron',
+    name: 'メサビ鉄山',
+    country: 'アメリカ',
+    category: 'iron',
+    mineral: '鉄鉱石',
+    lat: 47.4,
+    lng: -92.9,
+    geologyLink: 'カナダ楯状地南縁（安定陸塊）',
+    usesAndExamTip: 'スペリオル湖岸にあり、五大湖の水運でアパラチア炭田に近いピッツバーグやシカゴへ運ばれ米国鉄鋼業を築きました。',
+  },
+  {
+    id: 'kiruna-iron',
+    name: 'キルナ鉄山',
+    country: 'スウェーデン',
+    category: 'iron',
+    mineral: '鉄鉱石',
+    lat: 67.85,
+    lng: 20.22,
+    geologyLink: 'バルト楯状地（安定陸塊）',
+    usesAndExamTip: '冬はバルト海が凍結するため、北大西洋海流で凍らないノルウェーの不凍港ナルヴィクへ鉄道輸送して積み出します。',
+  },
+  {
+    id: 'bailadila-odisha-iron',
+    name: 'オディシャ・バイラディラ鉄山',
+    country: 'インド',
+    category: 'iron',
+    mineral: '鉄鉱石',
+    lat: 21.9,
+    lng: 85.4,
+    geologyLink: 'インド楯状地北東部（安定陸塊）',
+    usesAndExamTip: '付近のダモダル炭田（石炭）と近接しており、ジャムシェドプル等の内陸製鉄業（原料立地）を支えています。',
+  },
+  {
+    id: 'anshan-iron',
+    name: '鞍山（アンシャン）鉄山',
+    country: '中国',
+    category: 'iron',
+    mineral: '鉄鉱石',
+    lat: 41.1,
+    lng: 123.0,
+    geologyLink: '華北〜遼東の安定陸塊',
+    usesAndExamTip: '撫順（石炭）と隣接する中国東北部の重工業拠点。国内需要の拡大により中国は鉄鉱石の最大輸入国でもあります。',
+  },
+
+  // 3. 石炭 (5)
+  {
+    id: 'appalachian-coal',
+    name: 'アパラチア炭田',
+    country: 'アメリカ',
+    category: 'coal',
+    mineral: '石炭（瀝青炭・無煙炭）',
+    lat: 38.2,
+    lng: -81.6,
+    geologyLink: 'アパラチア山脈（古期造山帯）',
+    usesAndExamTip: '「古期造山帯＝石炭」の代表例。五大湖のメサビ鉄鉱石と結びつき、米国北東部の工業地帯（ラストベルト）を形成しました。',
+  },
+  {
+    id: 'bowen-newcastle-coal',
+    name: 'ボーエン・ニューカッスル炭田',
+    country: 'オーストラリア',
+    category: 'coal',
+    mineral: '石炭（原料炭・一般炭）',
+    lat: -23.5,
+    lng: 148.5,
+    geologyLink: 'グレートディバイディング山脈（古期造山帯）',
+    usesAndExamTip: '世界最大級の石炭輸出拠点（ニューカッスル港等）。日本にとって最大の石炭輸入相手国です。',
+  },
+  {
+    id: 'shanxi-coal',
+    name: '山西省・内モンゴル炭田（大同など）',
+    country: '中国',
+    category: 'coal',
+    mineral: '石炭',
+    lat: 39.9,
+    lng: 113.3,
+    geologyLink: '華北安定陸塊上の古生代〜中生代炭層',
+    usesAndExamTip: '中国は世界の石炭生産の約半分を占める世界1位の産出国・消費国。国内火力発電や製鉄に大量消費されます。',
+  },
+  {
+    id: 'ruhr-coal',
+    name: 'ルール炭田',
+    country: 'ドイツ',
+    category: 'coal',
+    mineral: '石炭（歴史的工業地帯）',
+    lat: 51.48,
+    lng: 7.2,
+    geologyLink: 'ヘルシニア（古期）造山帯の北縁',
+    usesAndExamTip: 'ライン川水運と結びつき欧州最大の重工業地帯を形成。現在は炭鉱閉鎖が進み、環境・先端産業へ構造転換しました。',
+  },
+  {
+    id: 'east-kalimantan-coal',
+    name: '東カリマンタン炭田',
+    country: 'インドネシア',
+    category: 'coal',
+    mineral: '石炭（一般炭）',
+    lat: -0.5,
+    lng: 117.1,
+    geologyLink: '第三紀堆積盆地（新期造山帯縁辺）',
+    usesAndExamTip: 'インドネシアは一般炭（発電用）の輸出量世界トップクラス。露天掘りできるため生産コストが低いのが特徴です。',
+  },
+
+  // 4. 銅 (4)
+  {
+    id: 'chuquicamata-copper',
+    name: 'チュキカマタ・エスコンディーダ銅山',
+    country: 'チリ',
+    category: 'copper',
+    mineral: '銅',
+    lat: -22.3,
+    lng: -68.9,
+    geologyLink: 'アンデス山脈（新期造山帯・斑岩銅鉱床）',
+    usesAndExamTip: '「新期造山帯＝銅」の最重要ポイント！チリは世界の銅生産の約4分の1を占める世界1位で、ペルーが2位級に続きます。',
+  },
+  {
+    id: 'antamina-cerroverde-copper',
+    name: 'セロベルデ・アンタミナ銅山',
+    country: 'ペルー',
+    category: 'copper',
+    mineral: '銅・亜鉛',
+    lat: -16.5,
+    lng: -71.6,
+    geologyLink: 'アンデス山脈（新期造山帯・ナスカプレート沈み込み帯）',
+    usesAndExamTip: 'チリに次ぐ世界トップクラスの銅産出国。日本・中国へ精鉱や地金が輸出されます。',
+  },
+  {
+    id: 'copperbelt-africa',
+    name: 'カッパーベルト（ザンビア〜コンゴ民主共和国）',
+    country: 'ザンビア・コンゴ民主共和国',
+    category: 'copper',
+    mineral: '銅（＋コバルト）',
+    lat: -12.6,
+    lng: 28.2,
+    geologyLink: 'アフリカ楯状地内の堆積性銅鉱床',
+    usesAndExamTip: '内陸国ザンビアは鉄道（タンザン鉄道等）でインド洋・大西洋側へ銅を輸出。近年はコンゴ民主共和国側が急増しています。',
+  },
+  {
+    id: 'bingham-arizona-copper',
+    name: 'モレンシ・ビンガム銅山',
+    country: 'アメリカ',
+    category: 'copper',
+    mineral: '銅',
+    lat: 33.1,
+    lng: -109.4,
+    geologyLink: 'ロッキー山脈・コルディレラ（新期造山帯）',
+    usesAndExamTip: 'アリゾナ〜ユタ州の新期造山帯に広がる巨大な露天掘り銅鉱山群です。',
+  },
+
+  // 5. ボーキサイト (4)
+  {
+    id: 'weipa-bauxite',
+    name: 'ウェイパ鉱山',
+    country: 'オーストラリア',
+    category: 'bauxite',
+    mineral: 'ボーキサイト（アルミニウム原料）',
+    lat: -12.6,
+    lng: 141.9,
+    geologyLink: '熱帯（Aw）の強い化学的風化で残留した土壌',
+    usesAndExamTip: 'ボーキサイトは熱帯〜亜熱帯の高温多雨下で珪酸分が溶脱してできるため低緯度に集中！精錬には大量の電力（水力など）を要します。',
+  },
+  {
+    id: 'guinea-boke-bauxite',
+    name: 'ボケ・サンガレディ鉱山',
+    country: 'ギニア',
+    category: 'bauxite',
+    mineral: 'ボーキサイト',
+    lat: 11.1,
+    lng: -13.9,
+    geologyLink: '西アフリカ熱帯モンスーン気候下の風化ラテライト鉱床',
+    usesAndExamTip: '近年生産・輸出が急増し、オーストラリアと並ぶ世界最大級のボーキサイト産出国です。',
+  },
+  {
+    id: 'trombetas-bauxite',
+    name: 'トロンベタス鉱山（アマゾン川流域）',
+    country: 'ブラジル',
+    category: 'bauxite',
+    mineral: 'ボーキサイト・アルミナ',
+    lat: -1.47,
+    lng: -56.37,
+    geologyLink: '熱帯雨林気候（Af/Am）のラトソル風化層',
+    usesAndExamTip: 'アマゾン川水運やツクルイ水力発電所の豊富な電力と結びつき、アルミニウム精錬も行われます。',
+  },
+  {
+    id: 'jamaica-bauxite',
+    name: 'ジャマイカ・カルスト鉱床',
+    country: 'ジャマイカ',
+    category: 'bauxite',
+    mineral: 'ボーキサイト',
+    lat: 18.1,
+    lng: -77.5,
+    geologyLink: '熱帯の石灰岩風化土壌',
+    usesAndExamTip: '熱帯地域の定番ボーキサイト産地。北米の安価な水力電力を利用するカナダ等へアルミナ・原鉱を供給してきました。',
+  },
+
+  // 6. レアメタル・レアアース (6)
+  {
+    id: 'lithium-triangle',
+    name: 'リチウム・トライアングル（ウユニ・アタカマ塩湖）',
+    country: 'チリ・アルゼンチン・ボリビア',
+    category: 'raremetal',
+    mineral: 'リチウム（EV電池必須素材）',
+    lat: -23.5,
+    lng: -68.3,
+    geologyLink: 'アンデス高地の乾燥帯（BS/BW）にできた塩湖かん水',
+    usesAndExamTip: 'EV・スマホのリチウムイオン電池に不可欠。世界埋蔵量の過半数がこの3国国境付近の塩湖に集中しています。',
+  },
+  {
+    id: 'katanga-cobalt',
+    name: 'カタンガ（旧シャバ）地域',
+    country: 'コンゴ民主共和国',
+    category: 'raremetal',
+    mineral: 'コバルト（世界シェア約7割）',
+    lat: -10.7,
+    lng: 25.5,
+    geologyLink: '中央アフリカ・カッパーベルト安定陸塊',
+    usesAndExamTip: 'リチウムイオン電池の正極材に欠かせないコバルトを世界の約70%供給。供給の極端な偏在が経済安全保障上の重要論点です。',
+  },
+  {
+    id: 'bayan-obo-ree',
+    name: 'バイユンオボ（白雲鄂博）鉱山',
+    country: '中国（内モンゴル）',
+    category: 'raremetal',
+    mineral: 'レアアース（希土類）',
+    lat: 41.8,
+    lng: 110.0,
+    geologyLink: '華北安定陸塊北縁のカーボナタイト鉱床',
+    usesAndExamTip: 'EVモーターのネオジム磁石等に使うレアアースで世界最大。中国は採掘・精製ともに世界シェア過半数を握ります。',
+  },
+  {
+    id: 'bushveld-platinum',
+    name: 'ブッシュフェルト岩体',
+    country: '南アフリカ共和国',
+    category: 'raremetal',
+    mineral: '白金（プラチナ）・クロム・バナジウム',
+    lat: -25.1,
+    lng: 27.3,
+    geologyLink: 'アフリカ楯状地（超塩基性層状貫入岩体）',
+    usesAndExamTip: '自動車の排ガス浄化触媒や燃料電池に使う白金（プラチナ）で世界シェア7割前後を占める最重要鉱床です。',
+  },
+  {
+    id: 'sulawesi-nickel',
+    name: 'スラウェシ島・ハルマヘラ島',
+    country: 'インドネシア',
+    category: 'raremetal',
+    mineral: 'ニッケル（世界生産1位）',
+    lat: -2.5,
+    lng: 121.4,
+    geologyLink: '新期造山帯の超塩基性岩が熱帯雨林気候でラテライト化',
+    usesAndExamTip: 'ステンレスやEV電池に必須のニッケルで世界生産の約半分を占有。インドネシアは原鉱輸出禁止で国内精錬所を誘致しています。',
+  },
+  {
+    id: 'sudbury-nickel',
+    name: 'サドベリー鉱床',
+    country: 'カナダ',
+    category: 'raremetal',
+    mineral: 'ニッケル・銅・白金族',
+    lat: 46.5,
+    lng: -81.1,
+    geologyLink: 'カナダ楯状地（先カンブリア代の巨大隕石衝突クレーター）',
+    usesAndExamTip: '太古の隕石衝突で形成された鉱床。安価なカナダの水力電力と合わせて精錬される資源立地です。',
+  },
+
+  // 7. 金・ダイヤモンド (4)
+  {
+    id: 'witwatersrand-gold',
+    name: 'ウィットウォーターズランド（ヨハネスブルグ）',
+    country: '南アフリカ共和国',
+    category: 'precious',
+    mineral: '金（歴史的世界最大級）',
+    lat: -26.2,
+    lng: 28.0,
+    geologyLink: 'アフリカ楯状地（先カンブリア代の礫岩層）',
+    usesAndExamTip: '人類が採掘した金の約3〜4割を産出した伝説的鉱脈。周囲の都市化とヨハネスブルグ発展の原点です。',
+  },
+  {
+    id: 'botswana-kimberley-diamond',
+    name: 'オラパ・ジュワネング・キンバリー鉱山',
+    country: 'ボツワナ・南アフリカ',
+    category: 'precious',
+    mineral: 'ダイヤモンド',
+    lat: -24.5,
+    lng: 24.7,
+    geologyLink: 'アフリカ楯状地（キンバーライトパイプ）',
+    usesAndExamTip: 'ボツワナは宝石質ダイヤモンドの生産額で世界トップクラス。安定陸塊の深部からマグマとともに上昇した岩石から採掘します。',
+  },
+  {
+    id: 'kalgoorlie-gold',
+    name: 'カルグーリー（スーパーピット）',
+    country: 'オーストラリア',
+    category: 'precious',
+    mineral: '金',
+    lat: -30.75,
+    lng: 121.47,
+    geologyLink: '西オーストラリア楯状地（安定陸塊）',
+    usesAndExamTip: '砂漠の中に開かれた巨大な露天掘り金鉱。オーストラリアは中国・ロシアと並ぶ世界トップクラスの産金国です。',
+  },
+  {
+    id: 'mirny-diamond',
+    name: 'ミールヌイ・ウダーチナヤ鉱山',
+    country: 'ロシア（サハ共和国）',
+    category: 'precious',
+    mineral: 'ダイヤモンド',
+    lat: 62.53,
+    lng: 113.99,
+    geologyLink: 'シベリア卓状地（安定陸塊のキンバーライト）',
+    usesAndExamTip: '永久凍土に囲まれた極寒の地（Dfd/Dwd）にある巨大な縦穴露天掘り跡で有名なダイヤモンド産地です。',
+  },
+];

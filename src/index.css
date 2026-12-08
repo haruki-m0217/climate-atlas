@@ -1,0 +1,278 @@
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #f8f7f4;
+    color: #1c1917;
+  }
+
+  body {
+    font-family:
+      'BIZ UDPGothic', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Meiryo',
+      system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    overscroll-behavior-y: contain;
+  }
+}
+
+.font-metric {
+  font-family:
+    'JetBrains Mono', ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.leaflet-container {
+  font-family: inherit;
+  background-color: #e9eff2;
+}
+
+.leaflet-tile-pane {
+  filter: saturate(0.68) contrast(0.96) brightness(1.03);
+}
+
+.leaflet-tooltip-pane {
+  z-index: 650 !important;
+}
+
+.leaflet-popup-pane {
+  z-index: 960 !important;
+}
+
+/* 44x44px hit target wrapper for touch/stylus ergonomics */
+.climate-pin-wrapper {
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.climate-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  font-family:
+    'JetBrains Mono', ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(28, 25, 23, 0.24);
+  transition: transform 0.16s ease-out, box-shadow 0.16s ease-out;
+  user-select: none;
+}
+
+.climate-pin:hover {
+  transform: scale(1.1);
+}
+
+.climate-pin--selected {
+  transform: scale(1.18);
+  box-shadow:
+    0 0 0 3px rgba(28, 25, 23, 0.22),
+    0 4px 10px rgba(28, 25, 23, 0.28);
+}
+
+.resource-pin-wrapper {
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.resource-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 2px solid #ffffff;
+  box-shadow:
+    0 2px 6px rgba(28, 25, 23, 0.26),
+    inset 0 -1.5px 0 rgba(0, 0, 0, 0.18);
+  transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+  user-select: none;
+}
+
+.resource-pin:hover {
+  transform: scale(1.14);
+}
+
+.latitude-label-icon,
+.ocean-arrow-icon,
+.pressure-label-icon,
+.plate-name-icon {
+  background: transparent;
+  border: none;
+  pointer-events: none;
+}
+
+.plate-motion-icon {
+  background: transparent;
+  border: none;
+}
+
+@keyframes plateConvergeLeft {
+  0%,
+  100% {
+    transform: translateX(-3px);
+  }
+  50% {
+    transform: translateX(0px);
+  }
+}
+
+@keyframes plateConvergeRight {
+  0%,
+  100% {
+    transform: translateX(3px);
+  }
+  50% {
+    transform: translateX(0px);
+  }
+}
+
+@keyframes plateDivergeLeft {
+  0%,
+  100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(-4px);
+  }
+}
+
+@keyframes plateDivergeRight {
+  0%,
+  100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes plateTransformTop {
+  0%,
+  100% {
+    transform: translateX(-3px);
+  }
+  50% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes plateTransformBottom {
+  0%,
+  100% {
+    transform: translateX(3px);
+  }
+  50% {
+    transform: translateX(-3px);
+  }
+}
+
+@keyframes plateDashFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.plate-anim-converge-l {
+  animation: plateConvergeLeft 2s ease-in-out infinite;
+}
+.plate-anim-converge-r {
+  animation: plateConvergeRight 2s ease-in-out infinite;
+}
+.plate-anim-diverge-l {
+  animation: plateDivergeLeft 2s ease-in-out infinite;
+}
+.plate-anim-diverge-r {
+  animation: plateDivergeRight 2s ease-in-out infinite;
+}
+.plate-anim-transform-a {
+  animation: plateTransformTop 2.2s ease-in-out infinite;
+}
+.plate-anim-transform-b {
+  animation: plateTransformBottom 2.2s ease-in-out infinite;
+}
+.plate-line-flow {
+  animation: plateDashFlow 2.6s linear infinite;
+}
+
+@keyframes plateDriftSlide {
+  0%,
+  100% {
+    transform: translateX(-3px);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translateX(4px);
+    opacity: 1;
+  }
+}
+
+.plate-drift-arrow {
+  animation: plateDriftSlide 2.6s ease-in-out infinite;
+}
+
+/* Tablet landscape 2-pane helper (768px..1023px landscape) and desktop (1024px+) */
+@media (min-width: 768px) and (orientation: landscape) {
+  .tablet-split-row {
+    flex-direction: row;
+  }
+  .tablet-split-side {
+    position: static;
+    height: 100%;
+    max-height: none;
+    width: 380px;
+    flex-shrink: 0;
+    border-radius: 0;
+    border-top-width: 0;
+    border-left-width: 1px;
+    box-shadow: none;
+  }
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(120, 113, 108, 0.35);
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(87, 83, 78, 0.55);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
